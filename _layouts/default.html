@@ -1,31 +1,27 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
-</html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | default: site.description | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/blog.css">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch(e){}</script>
+<script defer src="/assets/blog.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a href="/" class="brand"><img src="/assets/mark.svg" width="34" height="34" alt="">Swartz<span> 的工程笔记</span></a>
+<a href="/" {% unless page.section %}aria-current="page"{% endunless %}>文章</a>
+<a href="/archive/" {% if page.section == 'archive' %}aria-current="page"{% endif %}>归档</a>
+<a href="/tags/" {% if page.section == 'tags' %}aria-current="page"{% endif %}>标签</a>
+<div class="tools">
+<a href="/search/" aria-label="搜索文章" title="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></a>
+<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button>
+</div></nav></header>
+<main class="wrap">{{ content }}</main>
+<footer class="wrap"><span>© {{ site.time | date: "%Y" }} Swartz</span><a href="/feed.xml"><svg viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1"/></svg>RSS 订阅</a></footer>
+</body></html>

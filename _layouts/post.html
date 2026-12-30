@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="post">
+<time>{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time>
+<h1>{{ page.title | escape }}</h1>
+{% for tag in page.tags %}<a class="tag" href="/tags/#{{ tag | url_encode | replace: '+', '%20' }}">{{ tag | escape }}</a>{% endfor %}
+<div class="prose">{{ content }}</div>
+<a href="/">全部文章</a>
+</article>

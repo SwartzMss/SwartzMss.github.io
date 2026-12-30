@@ -1,0 +1,13 @@
+---
+layout: default
+title: 标签
+section: tags
+permalink: /tags/
+---
+<h1>文章标签</h1>
+{% for tag in site.tags %}<a class="tag" href="#{{ tag[0] | url_encode | replace: '+', '%20' }}">{{ tag[0] | escape }} · {{ tag[1].size }}</a>
+{% else %}<p class="empty">还没有文章标签</p>{% endfor %}
+{% for tag in site.tags %}
+<h2 class="year" id="{{ tag[0] | escape }}">{{ tag[0] | escape }}</h2>
+{% for post in tag[1] %}<a class="line" href="{{ post.url }}">{{ post.title | escape }}</a>{% endfor %}
+{% endfor %}
