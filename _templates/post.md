@@ -1,6 +1,6 @@
 ---
 title: "文章标题"
-date: YYYY-MM-DD
+date: YYYY-MM-DD HH:MM:SS +0800
 summary: "用一两句话概括文章解决的问题。"
 tags: ["工程实践"]
 ---
