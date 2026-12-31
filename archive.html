@@ -4,9 +4,33 @@ title: 归档
 section: archive
 permalink: /archive/
 ---
-<h1>文章归档</h1>
-{% for post in site.posts %}
-{% assign year = post.date | date: "%Y" %}
-{% if year != previous %}<h2 class="year">{{ year }}</h2>{% assign previous = year %}{% endif %}
-<a class="line" href="{{ post.url }}"><time>{{ post.date | date: "%m.%d" }}</time>{{ post.title | escape }}</a>
-{% else %}<p class="empty">还没有发布文章</p>{% endfor %}
+<div class="page-head">
+  <h1>文章归档</h1>
+  <p>按时间脉络收录的全部工程记录。</p>
+</div>
+{% if site.posts.size > 0 %}
+  {% assign previous = "" %}
+  {% for post in site.posts %}
+    {% assign year = post.date | date: "%Y" %}
+    {% if year != previous %}
+      {% unless forloop.first %}</div>{% endunless %}
+      <h2 class="year">{{ year }}</h2>
+      <div class="list-group">
+      {% assign previous = year %}
+    {% endif %}
+    <a class="line" href="{{ post.url }}">
+      <span class="line-main">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
+        <span class="line-title">{{ post.title | escape }}</span>
+      </span>
+      <span class="line-arrow" aria-hidden="true">→</span>
+    </a>
+    {% if forloop.last %}</div>{% endif %}
+  {% endfor %}
+{% else %}
+<div class="empty">
+  <img class="empty-art" src="/assets/empty-notebook.webp" width="520" height="409" alt="三花猫扒在长出嫩芽的手绘笔记本后探头张望的插画" loading="lazy">
+  <h2>还没有发布文章</h2>
+  <p>归档书架还是空的，等第一篇笔记写好就会出现在这里。</p>
+</div>
+{% endif %}

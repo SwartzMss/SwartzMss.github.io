@@ -4,9 +4,29 @@ title: 搜索
 section: search
 permalink: /search/
 ---
-<h1>搜索文章</h1>
-<input type="search" autofocus placeholder="搜索标题、标签或正文" aria-label="搜索标题、标签或正文">
-<div id="results">
-{% for post in site.posts %}<a class="line" href="{{ post.url }}">{{ post.title | escape }}<span hidden>{{ post.tags | join: ' ' | escape }} {{ post.content | strip_html | escape }}</span></a>{% endfor %}
+<div class="page-head">
+  <h1>搜索文章</h1>
+  <p>输入关键词，即时检索标题、标签或正文。</p>
 </div>
-<p class="empty" role="status" id="no-match" hidden>没有匹配的文章</p>
+<div class="search-box">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  <input type="search" autofocus placeholder="搜索标题、标签或正文…" aria-label="搜索标题、标签或正文">
+</div>
+<p class="search-status" id="search-status" hidden></p>
+<div id="results" class="list-group">
+  {% for post in site.posts %}
+  <a class="line" href="{{ post.url }}">
+    <span class="line-main">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      <span class="line-title">{{ post.title | escape }}</span>
+    </span>
+    <span class="line-arrow" aria-hidden="true">→</span>
+    <span hidden>{{ post.tags | join: ' ' | escape }} {{ post.content | strip_html | escape }}</span>
+  </a>
+  {% endfor %}
+</div>
+<div class="empty" role="status" id="no-match" hidden>
+  <img class="empty-art" src="/assets/empty-notebook.webp" width="520" height="409" alt="三花猫扒在长出嫩芽的手绘笔记本后探头张望的插画" loading="lazy">
+  <h2>没有找到匹配的笔记</h2>
+  <p>换个关键词再翻找一下试试看吧。</p>
+</div>

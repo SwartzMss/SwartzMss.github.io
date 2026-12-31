@@ -4,10 +4,32 @@ title: 标签
 section: tags
 permalink: /tags/
 ---
-<h1>文章标签</h1>
-{% for tag in site.tags %}<a class="tag" href="#{{ tag[0] | url_encode | replace: '+', '%20' }}">{{ tag[0] | escape }} · {{ tag[1].size }}</a>
-{% else %}<p class="empty">还没有文章标签</p>{% endfor %}
+<div class="page-head">
+  <h1>文章标签</h1>
+  <p>按主题贴纸翻阅不同方向的工程笔记。</p>
+</div>
+{% if site.tags.size > 0 %}
+<div class="tag-cloud">
+  {% for tag in site.tags %}<a class="tag" href="#{{ tag[0] | url_encode | replace: '+', '%20' }}"># {{ tag[0] | escape }} · {{ tag[1].size }}</a>{% endfor %}
+</div>
 {% for tag in site.tags %}
-<h2 class="year" id="{{ tag[0] | escape }}">{{ tag[0] | escape }}</h2>
-{% for post in tag[1] %}<a class="line" href="{{ post.url }}">{{ post.title | escape }}</a>{% endfor %}
+<h2 class="year" id="{{ tag[0] | escape }}"># {{ tag[0] | escape }}</h2>
+<div class="list-group">
+  {% for post in tag[1] %}
+  <a class="line" href="{{ post.url }}">
+    <span class="line-main">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      <span class="line-title">{{ post.title | escape }}</span>
+    </span>
+    <span class="line-arrow" aria-hidden="true">→</span>
+  </a>
+  {% endfor %}
+</div>
 {% endfor %}
+{% else %}
+<div class="empty">
+  <img class="empty-art" src="/assets/empty-notebook.webp" width="520" height="409" alt="三花猫扒在长出嫩芽的手绘笔记本后探头张望的插画" loading="lazy">
+  <h2>还没有文章标签</h2>
+  <p>发布带标签的文章后，五彩小贴纸会自动整理在这里。</p>
+</div>
+{% endif %}

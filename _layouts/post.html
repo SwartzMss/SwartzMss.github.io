@@ -2,9 +2,19 @@
 layout: default
 ---
 <article class="post">
-<time>{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time>
-<h1>{{ page.title | escape }}</h1>
-{% for tag in page.tags %}<a class="tag" href="/tags/#{{ tag | url_encode | replace: '+', '%20' }}">{{ tag | escape }}</a>{% endfor %}
-<div class="prose">{{ content }}</div>
-<a href="/">全部文章</a>
+  <div class="post-header">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}<p class="post-summary">{{ page.summary | escape }}</p>{% endif %}
+    {% if page.tags.size > 0 %}
+    <div class="tag-row">
+      {% for tag in page.tags %}<a class="tag" href="/tags/#{{ tag | url_encode | replace: '+', '%20' }}"># {{ tag | escape }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  <div class="prose">{{ content }}</div>
+  <div class="post-footer">
+    <a class="btn" href="/">← 返回全部文章</a>
+    <a class="btn" href="/archive/">浏览文章归档</a>
+  </div>
 </article>
