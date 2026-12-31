@@ -1,6 +1,6 @@
 ---
 title: "面向 Agent 的 AI Infra 底座：研发基建「CLI 化」"
-date: 2026-12-31
+date: 2026-12-31 21:00:00 +0800
 summary: "以架构全景图与四个工程设计契约，说明如何通过统一 CLI 接入层把 GitLab、Jira/DTS、测试设备、CI/CD 与观测系统收口为确定性能力，支撑本地 IDE 与云端工作流复用。"
 tags: ["AI Engineering", "AI Infra", "CLI", "架构设计"]
 ---

@@ -23,7 +23,6 @@ permalink: /archive/
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
         <span class="line-title">{{ post.title | escape }}</span>
       </span>
-      <span class="line-arrow" aria-hidden="true">→</span>
     </a>
     {% if forloop.last %}</div>{% endif %}
   {% endfor %}
