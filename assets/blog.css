@@ -692,17 +692,6 @@ time {
   color: var(--accent);
 }
 
-.line-arrow {
-  flex-shrink: 0;
-  color: var(--sub);
-  transition: transform 0.18s ease, color 0.18s ease;
-}
-
-.line:hover .line-arrow {
-  transform: translateX(4px);
-  color: var(--accent);
-}
-
 .tag-cloud {
   display: flex;
   flex-wrap: wrap;
