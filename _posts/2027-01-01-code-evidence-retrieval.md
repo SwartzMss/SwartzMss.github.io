@@ -2,7 +2,7 @@
 title: "面向 Agent 的源码证据检索：L1 → L2 → L3 分层取证"
 date: 2027-01-01 07:30:00 +0800
 summary: "用两张图讲清 Agent 如何从文本速查、语义与构建依赖到大仓多模块拓扑逐层取证，以及一次变更影响面分析如何按需下钻、命中即止、失败时显式降级。"
-tags: ["AI Engineering", "AI Infra", "代码检索", "架构设计"]
+tags: ["AI Engineering", "Agent", "AI Infra", "架构设计"]
 ---
 
 前两篇把研发基建收口为[确定性 CLI](/posts/ai-infra-cli/)，并通过[统一鉴权中心](/posts/ai-infra-auth/)让 Agent 可以在云端复用。接下来的卡点是：Agent 改代码、查问题时，如何拿到**可核验的源码证据**，而不是把整文件塞进上下文后靠模型猜。
@@ -26,10 +26,12 @@ L2 的两类索引都可由公开工具生成，例如：
 
 ```bash
 # CMake 构建目标依赖图（Graphviz dot）
-cmake -S . -B build --graphviz=build/deps.dot
+cmake -S . -B build \
+  --graphviz=build/deps.dot
 
 # 编译数据库，供 SCIP 等语义索引器使用
-cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake -S . -B build \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 ```
 
 ## 参考资料

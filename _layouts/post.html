@@ -13,6 +13,22 @@ layout: default
     {% endif %}
   </div>
   <div class="prose">{{ content }}</div>
+  {% if page.previous or page.next %}
+  <div class="post-nav" role="navigation" aria-label="相邻文章">
+    {% if page.previous %}
+    <a class="post-nav-card post-nav-prev" href="{{ page.previous.url }}">
+      <span class="post-nav-label">上一篇</span>
+      <span class="post-nav-title">{{ page.previous.title | escape }}</span>
+    </a>
+    {% endif %}
+    {% if page.next %}
+    <a class="post-nav-card post-nav-next" href="{{ page.next.url }}">
+      <span class="post-nav-label">下一篇</span>
+      <span class="post-nav-title">{{ page.next.title | escape }}</span>
+    </a>
+    {% endif %}
+  </div>
+  {% endif %}
   <div class="post-footer">
     <a class="btn" href="/">返回全部文章</a>
     <a class="btn" href="/archive/">浏览文章归档</a>

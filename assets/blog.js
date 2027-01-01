@@ -79,3 +79,72 @@ document.querySelectorAll('.prose table').forEach(table => {
   table.parentNode.insertBefore(wrap, table)
   wrap.appendChild(table)
 })
+
+// Click-to-zoom lightbox for prose diagrams
+const proseImgs = [...document.querySelectorAll('.prose img')]
+if (proseImgs.length) {
+  const overlay = document.createElement('div')
+  overlay.className = 'lightbox'
+  overlay.setAttribute('role', 'dialog')
+  overlay.setAttribute('aria-modal', 'true')
+  overlay.setAttribute('aria-label', '查看大图')
+  overlay.hidden = true
+  overlay.innerHTML = `
+    <div class="lightbox-bar">
+      <a class="lightbox-action" data-lightbox-raw target="_blank" rel="noopener">新窗口看原图</a>
+      <button type="button" class="lightbox-action lightbox-close" data-lightbox-close aria-label="关闭大图">关闭</button>
+    </div>
+    <div class="lightbox-stage">
+      <img class="lightbox-img" alt="">
+    </div>
+  `
+  document.body.appendChild(overlay)
+
+  const lbImg = overlay.querySelector('.lightbox-img')
+  const lbRaw = overlay.querySelector('[data-lightbox-raw]')
+  const lbClose = overlay.querySelector('[data-lightbox-close]')
+  let lastTrigger = null
+
+  const closeLightbox = () => {
+    if (overlay.hidden) return
+    overlay.hidden = true
+    document.body.style.overflow = ''
+    if (lastTrigger) lastTrigger.focus()
+    lastTrigger = null
+  }
+
+  const openLightbox = img => {
+    lastTrigger = img
+    const src = img.currentSrc || img.src
+    lbImg.src = src
+    lbImg.alt = img.alt || ''
+    lbRaw.href = src
+    overlay.hidden = false
+    document.body.style.overflow = 'hidden'
+    lbClose.focus()
+  }
+
+  proseImgs.forEach(img => {
+    img.classList.add('zoomable-img')
+    img.tabIndex = 0
+    img.setAttribute('role', 'button')
+    img.setAttribute('title', '点击查看大图')
+    img.addEventListener('click', () => openLightbox(img))
+    img.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        openLightbox(img)
+      }
+    })
+  })
+
+  lbClose.addEventListener('click', closeLightbox)
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay || e.target.classList.contains('lightbox-stage')) {
+      closeLightbox()
+    }
+  })
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !overlay.hidden) closeLightbox()
+  })
+}
