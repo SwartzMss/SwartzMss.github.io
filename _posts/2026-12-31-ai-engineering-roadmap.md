@@ -28,6 +28,7 @@ AI 编程助手普及之后，研发团队普遍遇到同一个断层：个人�
   - [面向 Agent 的 AI Infra 底座（上）：研发基建「CLI 化」](/posts/ai-infra-cli/)
   - [面向 Agent 的 AI Infra 底座（下）：上云复用与统一鉴权中心](/posts/ai-infra-auth/)
   - [面向 Agent 的源码证据检索：L1 → L2 → L3 分层取证](/posts/code-evidence-retrieval/)
+  - [在 CLI 里自定义 Subagent：架构、思路与工程边界](/posts/custom-subagent-architecture/)
 - **人机分工与需求澄清**
   - [Sharpen 与 Grill：Agent 何时该追问？](/posts/sharpen-and-grill/)
   - [CLI 上云，四个 Skill 怎么用？](/posts/cli-to-mcp-skills/)
